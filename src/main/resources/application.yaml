@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: reactive-cache-platform
+
+
+
+
+# Spring Boot Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  health:
+    circuitbreakers:
+      enabled: true
+    redis:
+      enabled: true
+# Logging
+logging:
+  level:
+    com.meta.platform.cache: INFO
+    io.lettuce: WARN
+    reactor.kafka: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] - %msg%n"
