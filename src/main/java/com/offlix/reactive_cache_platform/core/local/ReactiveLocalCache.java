@@ -1,10 +1,12 @@
-package com.offlix.reactive_cache_platform.core;
+package com.offlix.reactive_cache_platform.core.local;
 
 import com.offlix.reactive_cache_platform.api.CacheEntry;
 import com.offlix.reactive_cache_platform.api.CacheStats;
 import com.offlix.reactive_cache_platform.api.ConsistencyModel;
 import com.offlix.reactive_cache_platform.api.ReactiveCache;
 import com.offlix.reactive_cache_platform.config.LocalCacheConfig;
+import com.offlix.reactive_cache_platform.core.ExpirableStore;
+import com.offlix.reactive_cache_platform.core.Stripe;
 import com.offlix.reactive_cache_platform.eviction.EvictionListener;
 import com.offlix.reactive_cache_platform.eviction.EvictionReason;
 import org.slf4j.Logger;
@@ -177,7 +179,10 @@ public class ReactiveLocalCache<K,V> implements ReactiveCache<K,V>, ExpirableSto
      */
     @Override
     public Mono<V> getOrLoad(K key, Function<K, Mono<V>> loader) {
-        return null;
+        return get(key).switchIfEmpty(
+                loader.apply(key)
+                        .flatMap(value->put(key, value).thenReturn(value))
+        );
     }
 
     @Override

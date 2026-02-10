@@ -1,5 +1,4 @@
 package com.offlix.reactive_cache_platform.api;
-
 import com.offlix.reactive_cache_platform.eviction.EvictionReason;
 
 import java.time.Instant;
@@ -84,7 +83,7 @@ public record CacheStats(
 
 
         public Builder cacheName(String name){
-            this.cacheName = cacheName;
+            this.cacheName = name;
             return this;
         }
 
