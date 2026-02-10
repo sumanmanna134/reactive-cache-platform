@@ -1,6 +1,6 @@
-package com.offlix.reactive_cache_platform.core;
+package com.offlix.reactive_cache_platform.core.local;
 
-import com.offlix.reactive_cache_platform.api.CacheEntry;
+import com.offlix.reactive_cache_platform.core.ExpirableStore;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import reactor.core.Disposable;

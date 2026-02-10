@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.offlix</groupId>
 	<artifactId>reactive-cache-platform</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<name>reactive-cache-platform</name>
 	<description>reactive caching platform for Java, supporting local, distributed, and hybrid caches with TTL, LRU eviction, Redis integration, cache coherence, observability, and SLA-driven behavior.</description>
 	<url/>
@@ -32,8 +32,6 @@
         <spring.boot.version>4.0.2</spring.boot.version>
         <lettuce.version>6.7.0.RELEASE</lettuce.version>
         <resilience4j.version>2.2.0</resilience4j.version>
-
-        <junit.version>5.10.1</junit.version>
 
         <jackson.version>3.0.4</jackson.version>
         <kryo.version>5.5.0</kryo.version>
@@ -153,7 +151,27 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- For JUnit 5/Jupiter -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+
+        <!-- For Hamcrest (often included with JUnit, but explicit if needed) -->
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest</artifactId>
             <scope>test</scope>
         </dependency>
 

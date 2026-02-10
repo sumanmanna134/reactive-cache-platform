@@ -1,23 +1,26 @@
 package com.offlix.reactive_cache_platform;
 
 import com.offlix.reactive_cache_platform.api.ReactiveCache;
+import com.offlix.reactive_cache_platform.api.ReactiveCacheFacade;
 import com.offlix.reactive_cache_platform.config.LocalCacheConfig;
-import com.offlix.reactive_cache_platform.core.ReactiveLocalCache;
+import com.offlix.reactive_cache_platform.core.local.ReactiveLocalCache;
+import com.offlix.reactive_cache_platform.metrics.SlidingWindowCounter;
+import com.offlix.reactive_cache_platform.metrics.smoothing.AverageSmoothingStrategy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import reactor.core.Disposable;
 import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
 import java.time.Duration;
-import java.util.List;
-import java.util.Set;
-import java.util.Stack;
-import java.util.concurrent.CompletableFuture;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.PriorityQueue;
+import java.util.Random;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
 
 @SpringBootApplication
 public class ReactiveCachePlatformApplication implements CommandLineRunner {
@@ -37,30 +40,31 @@ public class ReactiveCachePlatformApplication implements CommandLineRunner {
                 .reaperInterval(Duration.ofSeconds(1))
                 .build();
 
-        ReactiveCache<String, String> cache = new ReactiveLocalCache<>(config);
-        log.info("--- Starting Put ---");
-        cache.put("user:1", "Alice").block(); // block() waits for the result
-
-        log.info("--- Starting Get ---");
-        String value = cache.get("user:1").block();
-        log.info("Retrieved value: {}", value);
-
-        cache.clear().subscribe();
-
-
-//        // 4. Test LRU Eviction (assuming maxSize=2 for this test)
-//        cache.put("a", "1").block();
-//        cache.put("b", "2").block();
-//        cache.put("c", "3").block(); // This should trigger eviction of 'a'
-//
-//        Boolean exists = cache.exists("a").block();
-//        System.out.println("Does 'a' still exist? " + exists);
+        ReactiveCacheFacade<String, String> cache = new ReactiveCacheFacade<>(new ReactiveLocalCache<>(config));
 
 
 
+        IntStream.rangeClosed(1,50)
+                        .forEach(i-> cache.put("user:"+i, "User-"+i).block());
+        log.info("=== Reading 50 entries (HIT) ===");
 
+        log.info("=== Reading missing entries (MISS) ===");
 
+        // 4️⃣ Read missing keys → MISS
+        IntStream.rangeClosed(1, 60)
+                .forEach(i -> {
+                    String v = cache.get("user:" + i).block();
+                    log.debug("Fetched user:{} -> {}", i, v);
+                });
+
+        // 5️⃣ Print stats
+        cache.stats()
+                .doOnNext(stats -> log.info("CACHE STATS: {}", stats))
+                .block();
 
 
     }
+
+
+
 }

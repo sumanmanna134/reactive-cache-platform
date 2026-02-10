@@ -1,0 +1,31 @@
+# Reactive Cache Platform
+Production-grade, reactive caching library for distributed systems
+
+## Overview
+This library provides a policy-driven, observable,
+multi-tier caching platform designed to
+serve billions of requests per day with explicit consistency guarantees and cost optimization.
+
+### Key Features
+
+- Multi-Tier Caching: L1 (local) + L2 (Redis) with intelligent promotion
+- Explicit Consistency Models: STRONG, CAUSAL, EVENTUAL, STALE_WHILE_REVALIDATE
+- Stampede Protection: Single-flight pattern prevents duplicate loads
+- Hot-Key Detection: Automatic mitigation with extended TTL
+- Distributed Coherence: Kafka-based invalidation across nodes
+- Circuit Breaker: Redis failure isolation
+- Comprehensive Metrics: Micrometer + OpenTelemetry
+- Type-Safe: Full Java 21 records and sealed types
+- Reactive: Built on Project Reactor for non-blocking I/O
+
+### Quick Start
+Maven Dependency
+```
+<dependency>
+    <groupId>com.offlix</groupId>
+    <artifactId>reactive-cache-platform</artifactId>
+    <version>1.0.0</version>
+</dependency>
+```
+
+
